@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>خطة المشروع الريادي - Queue Map</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            direction: inherit;
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.8;
+            color: #333;
+            direction: rtl;
+            text-align: right;
+            unicode-bidi: embed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            direction: rtl;
+            text-align: right;
+        }
+        
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 20px 0;
+            direction: rtl;
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-right: 5px solid #667eea;
+            padding-right: 15px;
+        }
+
+        h3 {
+            color: #667eea;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 4px solid #667eea;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            direction: rtl;
+            text-align: right;
+        }
+
+        table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: right;
+            font-weight: bold;
+        }
+
+        table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: right;
+        }
+
+        table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        table tr:hover {
+            background: #e9ecef;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-right: 4px solid #667eea;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-right: 4px solid #ffc107;
+        }
+
+        .team-table {
+            font-size: 0.9em;
+        }
+
+        .team-table td {
+            padding: 10px;
+        }
+
+        .financial-table {
+            font-size: 0.95em;
+        }
+
+        .financial-table {
+            direction: rtl;
+        }
+        
+        .financial-table td {
+            text-align: right;
+            direction: rtl;
+        }
+        
+        .financial-table td:first-child {
+            text-align: right;
+            font-weight: 500;
+        }
+
+        .financial-table th {
+            text-align: center;
+        }
+        
+        .financial-table .number-cell {
+            direction: ltr;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+        }
+        
+        @media (max-width: 768px) {
+            .financial-table {
+                font-size: 0.7em;
+            }
+            .financial-table td, .financial-table th {
+                padding: 6px 4px;
+            }
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            margin: 5px 0;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .contact-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .contact-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .swot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .swot-box {
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .strength {
+            background: #d4edda;
+            border-right: 4px solid #28a745;
+        }
+
+        .weakness {
+            background: #f8d7da;
+            border-right: 4px solid #dc3545;
+        }
+
+        .opportunity {
+            background: #d1ecf1;
+            border-right: 4px solid #17a2b8;
+        }
+
+        .threat {
+            background: #fff3cd;
+            border-right: 4px solid #ffc107;
+        }
+
+        .business-model {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .model-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #667eea;
+        }
+
+        .model-item h4 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        ul, ol {
+            margin-right: 25px;
+            margin-top: 10px;
+            padding-right: 20px;
+        }
+
+        ul li, ol li {
+            margin-bottom: 8px;
+            padding-right: 10px;
+            text-align: right;
+        }
+        
+        p {
+            text-align: right;
+            direction: rtl;
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            z-index: 1000;
+            direction: rtl;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            .print-btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 1.6em;
+                padding-bottom: 10px;
+            }
+            h2 {
+                font-size: 1.3em;
+                margin-top: 30px;
+                margin-bottom: 15px;
+            }
+            h3 {
+                font-size: 1.2em;
+            }
+            .section {
+                padding: 15px;
+                margin-bottom: 30px;
+            }
+            table {
+                font-size: 0.75em;
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                direction: rtl;
+            }
+            table thead {
+                display: table-header-group;
+            }
+            table tbody {
+                display: table-row-group;
+            }
+            table tr {
+                display: table-row;
+            }
+            table td, table th {
+                display: table-cell;
+                padding: 8px 5px;
+                white-space: nowrap;
+            }
+            .contact-info, .swot-grid, .business-model {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .print-btn {
+                bottom: 15px;
+                right: 15px;
+                left: auto;
+                padding: 12px 20px;
+                font-size: 0.85em;
+            }
+            .info-box, .highlight {
+                padding: 15px;
+            }
+            ul {
+                margin-right: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+            .container {
+                padding: 10px;
+                border-radius: 10px;
+            }
+            h1 {
+                font-size: 1.4em;
+            }
+            h2 {
+                font-size: 1.2em;
+            }
+            h3 {
+                font-size: 1.1em;
+            }
+            .section {
+                padding: 12px;
+            }
+            table {
+                font-size: 0.7em;
+            }
+            table td {
+                padding: 6px;
+            }
+            .print-btn {
+                bottom: 10px;
+                right: 10px;
+                padding: 10px 15px;
+                font-size: 0.8em;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            h1 {
+                font-size: 1.2em;
+            }
+            h2 {
+                font-size: 1.1em;
+            }
+            table {
+                font-size: 0.65em;
+            }
+        }
+
+        .filled-data {
+            background: #e7f3ff;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 5px 0;
+            border-right: 3px solid #2196F3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>نــمـــوذج خطة المشروع الريادي</h1>
+
+        <!-- القسم الأول - موجز تنفيذي -->
+        <div class="section">
+            <h2>القسم الأول - موجز تنفيذي</h2>
+            
+            <table>
+                <tr>
+                    <th style="width: 30%;">اسم المشروع</th>
+                    <td class="filled-data"><strong>Queue Map (خريطة الزحمة)</strong></td>
+                </tr>
+                <tr>
+                    <th>النشاط الرئيس للمشروع</th>
+                    <td class="filled-data">تطوير وتشغيل تطبيق ذكي يعرض أماكن الزحمة ووقت الانتظار في المدينة لحظياً</td>
+                </tr>
+                <tr>
+                    <th>رسالة المشروع</th>
+                    <td class="filled-data">توفير الوقت والجهد للمواطنين من خلال عرض حالة الازدحام ووقت الانتظار المتوقع في المحلات والمرافق الخدمية قبل الذهاب إليها، مما يساهم في تقليل الطوابير وتحسين تجربة المستخدم</td>
+                </tr>
+                <tr>
+                    <th>الشكل القانوني للمشروع</th>
+                    <td class="filled-data">شركة فردية مسجلة في السجل التجاري - نشاط: تطوير البرمجيات والتطبيقات الذكية</td>
+                </tr>
+                <tr>
+                    <th>قدرات الريادي/الفريق</th>
+                    <td class="filled-data">
+                        <ul>
+                            <li>خبرة في تطوير التطبيقات الذكية وتقنيات GPS</li>
+                            <li>مهارات في البرمجة وإدارة قواعد البيانات</li>
+                            <li>فهم عميق لاحتياجات السوق اليمني</li>
+                            <li>قدرة على إدارة المشاريع التقنية</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <th>فكرة المشروع والميزة التنافسية</th>
+                    <td class="filled-data">
+                        <strong>الفكرة:</strong> تطبيق أول من نوعه في اليمن يعرض حالة الازدحام ووقت الانتظار لحظياً<br><br>
+                        <strong>الميزة التنافسية:</strong>
+                        <ul>
+                            <li>أول تطبيق يمني متخصص في عرض الزحمة</li>
+                            <li>اعتماد على تقنيات GPS والبيانات الحية</li>
+                            <li>سهولة الاستخدام وسرعة التحديث</li>
+                            <li>مجاني للمستخدمين مع إمكانيات إعلانية</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <th>مواصفات الزبائن</th>
+                    <td class="filled-data">
+                        <ul>
+                            <li><strong>الزبون النموذجي:</strong> أشخاص تتراوح أعمارهم بين 18-50 سنة</li>
+                            <li>يمتلكون هواتف ذكية</li>
+                            <li>يحتاجون لزيارة المحلات والمرافق الخدمية بانتظام</li>
+                            <li>يقدرون الوقت ويريدون تجنب الانتظار</li>
+                            <li>يستخدمون الإنترنت والتطبيقات الذكية</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <th>لمحة عن الموظفين</th>
+                    <td class="filled-data">
+                        <ul>
+                            <li><strong>مطور تطبيقات:</strong> 1 موظف - خريج علوم حاسوب</li>
+                            <li><strong>مصمم واجهات:</strong> 1 موظف - خريج تصميم جرافيكي</li>
+                            <li><strong>مدير مشروع:</strong> 1 موظف - خبرة في إدارة المشاريع التقنية</li>
+                            <li><strong>دعم فني:</strong> 1 موظف - خبرة في خدمة العملاء</li>
+                        </ul>
+                        <strong>الإجمالي: 4 موظفين</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <th>رأس المال الأولي ومصادره</th>
+                    <td class="filled-data">
+                        <strong>رأس المال المطلوب:</strong> 1,500,000 ريال يمني<br><br>
+                        <strong>المصادر:</strong>
+                        <ul>
+                            <li>المساهمة الشخصية: 900,000 ريال (60%)</li>
+                            <li>قرض من البنك: 450,000 ريال (30%)</li>
+                            <li>مساهمة العائلة: 150,000 ريال (10%)</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+
+            <h3>للإتصال بالشخص المسؤول</h3>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>الإسم:</strong>
+                    <div class="filled-data">أ.م</div>
+                </div>
+                <div class="contact-item">
+                    <strong>رقم الهاتف:</strong>
+                    <div class="filled-data">01-234567</div>
+                </div>
+                <div class="contact-item">
+                    <strong>رقم الخليوي:</strong>
+                    <div class="filled-data">777123456</div>
+                </div>
+                <div class="contact-item">
+                    <strong>فاكس:</strong>
+                    <div class="filled-data">01-234568</div>
+                </div>
+                <div class="contact-item">
+                    <strong>البريد الإلكتروني:</strong>
+                    <div class="filled-data">info@queuemap.ye</div>
+                </div>
+                <div class="contact-item">
+                    <strong>العنوان:</strong>
+                    <div class="filled-data">صنعاء - شارع الزبيري - مبنى التقنية</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم الثاني - بطاقة تعريف الفريق -->
+        <div class="section">
+            <h2>القسم الثاني - بطاقة تعريف الريادي/الفريق</h2>
+            
+            <table class="team-table">
+                <thead>
+                    <tr>
+                        <th>الإسم</th>
+                        <th>النوع</th>
+                        <th>تاريخ الولادة</th>
+                        <th>المنطقة</th>
+                        <th>المهنة/الإختصاص</th>
+                        <th>الجنس</th>
+                        <th>الهاتف</th>
+                        <th>البريد الإلكتروني</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>أ.م (منسق المشروع)</td>
+                        <td>فرد</td>
+                        <td>1995/05/15</td>
+                        <td>صنعاء</td>
+                        <td>مطور تطبيقات ذكية</td>
+                        <td>ذ</td>
+                        <td>777123456</td>
+                        <td>ahmed@queuemap.ye</td>
+                    </tr>
+                    <tr>
+                        <td>ف.ع</td>
+                        <td>فرد</td>
+                        <td>1997/08/20</td>
+                        <td>صنعاء</td>
+                        <td>مصممة واجهات مستخدم</td>
+                        <td>أ</td>
+                        <td>777123457</td>
+                        <td>fatima@queuemap.ye</td>
+                    </tr>
+                    <tr>
+                        <td>م.ع</td>
+                        <td>فرد</td>
+                        <td>1994/03/10</td>
+                        <td>صنعاء</td>
+                        <td>مدير مشاريع تقنية</td>
+                        <td>ذ</td>
+                        <td>777123458</td>
+                        <td>mohammed@queuemap.ye</td>
+                    </tr>
+                    <tr>
+                        <td>س.ي</td>
+                        <td>فرد</td>
+                        <td>1998/11/25</td>
+                        <td>صنعاء</td>
+                        <td>دعم فني وخدمة عملاء</td>
+                        <td>أ</td>
+                        <td>777123459</td>
+                        <td>sara@queuemap.ye</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- القسم الثالث - وصف فكرة المشروع -->
+        <div class="section">
+            <h2>القسم الثالث – وصف فكرة المشروع والنموذج التجاري</h2>
+            
+            <h3>وصف فكرة المشروع</h3>
+            <div class="info-box">
+                <p>
+                    Queue Map هو تطبيق ذكي مبتكر يعمل على عرض حالة الازدحام ووقت الانتظار المتوقع في المحلات والمرافق الخدمية المختلفة في المدينة لحظياً. يعتمد التطبيق على تقنيات GPS وتحديد الموقع الجغرافي، بالإضافة إلى مشاركة المستخدمين وأصحاب المحلات في تحديث البيانات.
+                </p>
+                <p>
+                    يعرض التطبيق خريطة تفاعلية للمدينة تظهر عليها جميع المحلات والمرافق الخدمية بألوان مختلفة تشير إلى مستوى الازدحام: الأخضر للفارغ، الأصفر للمتوسط، والأحمر للمزدحم. كما يعرض وقت الانتظار المتوقع لكل مكان.
+                </p>
+                <p>
+                    يستهدف التطبيق جميع المواطنين الذين يحتاجون لزيارة المحلات والمرافق الخدمية مثل المختبرات، الصالونات، مراكز الصيانة، المطاعم، السوبرماركت، والمستشفيات، ويساعدهم على توفير الوقت والجهد من خلال اختيار الأماكن الأقل ازدحاماً.
+                </p>
+            </div>
+
+            <h3>دوافع الريادي أو الفريق لطرح فكرة المشروع</h3>
+            <div class="info-box">
+                <ul>
+                    <li>المعاناة الشخصية من مشكلة الطوابير والانتظار الطويل في المحلات والمرافق الخدمية</li>
+                    <li>رؤية الحاجة الملحة في السوق اليمني لحل مشكلة الازدحام وتوفير الوقت</li>
+                    <li>الرغبة في الاستفادة من التطور التكنولوجي وتطبيقه في حل مشاكل محلية</li>
+                    <li>الفرصة التجارية الواضحة في سوق لا يوجد فيه منافس مباشر</li>
+                    <li>الرغبة في المساهمة في تحسين جودة الحياة للمواطنين</li>
+                    <li>الخبرة التقنية المتوفرة لدى الفريق في تطوير التطبيقات الذكية</li>
+                </ul>
+            </div>
+
+            <h3>غرض المشروع</h3>
+            <div class="info-box">
+                <p><strong>الرؤية:</strong> أن نكون التطبيق الرائد في اليمن والمنطقة العربية في مجال عرض حالة الازدحام ووقت الانتظار، وأن نساهم في تحسين تجربة المواطنين وتوفير وقتهم.</p>
+                
+                <p><strong>الرسالة:</strong> توفير معلومات دقيقة ومحدثة لحظياً عن حالة الازدحام ووقت الانتظار في المحلات والمرافق الخدمية، مما يساعد المواطنين على اتخاذ قرارات مدروسة وتوفير وقتهم وجهدهم.</p>
+                
+                <p><strong>القيم:</strong></p>
+                <ul>
+                    <li>الدقة والموثوقية في المعلومات</li>
+                    <li>سهولة الاستخدام والوضوح</li>
+                    <li>الابتكار والتطوير المستمر</li>
+                    <li>خدمة المجتمع وتحسين جودة الحياة</li>
+                    <li>الشفافية والصدق</li>
+                </ul>
+            </div>
+
+            <h3>تحليل نقاط القوة والضعف والفرص والتحديات</h3>
+            <div class="swot-grid">
+                <div class="swot-box strength">
+                    <h4>نقاط القوة</h4>
+                    <ul>
+                        <li>أول تطبيق من نوعه في اليمن (لا يوجد منافس مباشر)</li>
+                        <li>فريق متخصص في التطوير التقني</li>
+                        <li>تكلفة بدء منخفضة نسبياً</li>
+                        <li>فكرة بسيطة وسهلة الفهم</li>
+                        <li>حل مشكلة حقيقية يعاني منها المجتمع</li>
+                        <li>قابلية التوسع والنمو</li>
+                    </ul>
+                </div>
+                <div class="swot-box weakness">
+                    <h4>نقاط الضعف</h4>
+                    <ul>
+                        <li>اعتماد على مشاركة المستخدمين (قد تكون محدودة في البداية)</li>
+                        <li>حاجة لاتصال إنترنت مستمر</li>
+                        <li>محدودية الموارد المالية في البداية</li>
+                        <li>قلة الخبرة في التسويق الرقمي</li>
+                        <li>اعتماد على تقنيات قد تكون غير متوفرة في بعض المناطق</li>
+                    </ul>
+                </div>
+                <div class="swot-box opportunity">
+                    <h4>الفرص</h4>
+                    <ul>
+                        <li>سوق كبير غير مستغل</li>
+                        <li>زيادة استخدام الهواتف الذكية في اليمن</li>
+                        <li>إمكانية التوسع لمدن أخرى</li>
+                        <li>فرص إعلانية من المحلات</li>
+                        <li>شراكات مع المؤسسات الخدمية</li>
+                        <li>إمكانية إضافة خدمات إضافية</li>
+                    </ul>
+                </div>
+                <div class="swot-box threat">
+                    <h4>التحديات</h4>
+                    <ul>
+                        <li>عدم استقرار الإنترنت في بعض المناطق</li>
+                        <li>منافسة محتملة من تطبيقات دولية</li>
+                        <li>صعوبة جذب المستخدمين في البداية</li>
+                        <li>التحديات الاقتصادية في اليمن</li>
+                        <li>حاجة المحلات للتدريب على استخدام النظام</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>النموذج التجاري</h3>
+            <div class="business-model">
+                <div class="model-item">
+                    <h4>الشركاء</h4>
+                    <ul>
+                        <li><strong>الشركاء الأساسيون:</strong> المحلات والمرافق الخدمية، مزودو خدمات الإنترنت</li>
+                        <li><strong>الموردون الأساسيون:</strong> مزودو خدمات الاستضافة، متاجر التطبيقات (Google Play)</li>
+                        <li><strong>الموارد المتوقعة:</strong> بيانات الازدحام من المحلات، خدمات الاستضافة والتخزين</li>
+                        <li><strong>أدوار الشركاء:</strong> توفير البيانات، الدعم التقني، التوزيع</li>
+                    </ul>
+                </div>
+                <div class="model-item">
+                    <h4>الأنشطة الأساسية</h4>
+                    <ul>
+                        <li>تطوير وصيانة التطبيق</li>
+                        <li>جمع وتحديث بيانات الازدحام</li>
+                        <li>التسويق وجذب المستخدمين</li>
+                        <li>إدارة العلاقات مع المحلات</li>
+                        <li>دعم فني للمستخدمين</li>
+                        <li>تحليل البيانات وتحسين الخدمة</li>
+                    </ul>
+                </div>
+                <div class="model-item">
+                    <h4>القيمة المضافة المقدّمة</h4>
+                    <ul>
+                        <li>توفير الوقت والجهد للمواطنين</li>
+                        <li>تقليل الطوابير والازدحام</li>
+                        <li>تحسين تجربة المستخدم</li>
+                        <li>مساعدة المحلات في تنظيم أعمالهم</li>
+                        <li>معلومات دقيقة ومحدثة لحظياً</li>
+                    </ul>
+                </div>
+                <div class="model-item">
+                    <h4>العلاقة مع الزبائن</h4>
+                    <ul>
+                        <li>تطبيق مجاني وسهل الاستخدام</li>
+                        <li>دعم فني متواصل</li>
+                        <li>تحديثات مستمرة</li>
+                        <li>استجابة سريعة للملاحظات</li>
+                        <li>برنامج ولاء ومكافآت</li>
+                    </ul>
+                </div>
+                <div class="model-item">
+                    <h4>تقسيم الزبائن</h4>
+                    <ul>
+                        <li><strong>الأفراد:</strong> المواطنون الذين يحتاجون لزيارة المحلات</li>
+                        <li><strong>المحلات:</strong> أصحاب المحلات والمرافق الخدمية</li>
+                        <li><strong>المعلنون:</strong> الشركات الراغبة في الإعلان</li>
+                    </ul>
+                </div>
+                <div class="model-item">
+                    <h4>الموارد الأساسية</h4>
+                    <ul>
+                        <li>فريق تطوير تقني</li>
+                        <li>خوادم واستضافة</li>
+                        <li>قاعدة بيانات</li>
+                        <li>منصة التطبيق</li>
+                        <li>أدوات التسويق</li>
+                    </ul>
+                </div>
+                <div class="model-item">
+                    <h4>التوزيع</h4>
+                    <ul>
+                        <li>متجر Google Play</li>
+                        <li>الموقع الإلكتروني</li>
+                        <li>التسويق عبر وسائل التواصل الاجتماعي</li>
+                        <li>شراكات مع المحلات</li>
+                    </ul>
+                </div>
+                <div class="model-item">
+                    <h4>تركيبة التكاليف</h4>
+                    <ul>
+                        <li>تكاليف التطوير والصيانة (40%)</li>
+                        <li>تكاليف الاستضافة والخوادم (20%)</li>
+                        <li>التسويق والإعلان (25%)</li>
+                        <li>الرواتب (10%)</li>
+                        <li>تكاليف أخرى (5%)</li>
+                    </ul>
+                </div>
+                <div class="model-item">
+                    <h4>مصادر الدخل</h4>
+                    <ul>
+                        <li><strong>الإعلانات:</strong> إعلانات من المحلات والشركات (60%)</li>
+                        <li><strong>الاشتراكات المميزة:</strong> للمحلات (30%)</li>
+                        <li><strong>الخدمات الإضافية:</strong> تحليلات متقدمة للمحلات (10%)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم الرابع - خطة التسويق -->
+        <div class="section">
+            <h2>القسم الرابع – خطة التسويق</h2>
+            
+            <h3>دراسة السوق</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>المنتجات أو الخدمات</th>
+                        <th>أقسام الزبائن</th>
+                        <th>احتياجات كل قسم</th>
+                        <th>المنافسون</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>خدمة عرض حالة الازدحام</strong><br>عرض حالة الازدحام ووقت الانتظار للمحلات والمرافق الخدمية</td>
+                        <td>الأفراد (18-50 سنة)<br>يمتلكون هواتف ذكية<br>يحتاجون لزيارة المحلات بانتظام</td>
+                        <td>معرفة حالة الازدحام قبل الذهاب<br>توفير الوقت والجهد<br>تجنب الانتظار الطويل</td>
+                        <td>لا يوجد منافس مباشر في اليمن<br>تطبيقات دولية غير متوفرة محلياً</td>
+                    </tr>
+                    <tr>
+                        <td><strong>خدمة إدارة المحلات</strong><br>لوحة تحكم للمحلات لتحديث حالة الازدحام</td>
+                        <td>أصحاب المحلات والمرافق الخدمية<br>المطاعم، الصالونات، المختبرات</td>
+                        <td>تنظيم العمل<br>جذب المزيد من الزبائن<br>تحليل بيانات الزبائن</td>
+                        <td>لا يوجد منافس</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>تحليل المنافسون</h3>
+            <div class="info-box">
+                <p><strong>من هم؟</strong></p>
+                <ul>
+                    <li>لا يوجد منافس مباشر في السوق اليمني</li>
+                    <li>تطبيقات دولية مثل Google Maps (غير متوفرة محلياً بشكل كامل)</li>
+                    <li>تطبيقات طلب الطعام (تخدم قطاع محدود)</li>
+                </ul>
+                
+                <p><strong>بماذا يتميزون؟</strong></p>
+                <ul>
+                    <li>التطبيقات الدولية: موارد مالية كبيرة، تقنيات متقدمة</li>
+                    <li>لكنها غير متخصصة في عرض الازدحام</li>
+                </ul>
+                
+                <p><strong>ما هي نقاط ضعفهم؟</strong></p>
+                <ul>
+                    <li>عدم التوفر المحلي الكامل</li>
+                    <li>عدم التخصص في عرض الازدحام</li>
+                    <li>عدم فهم احتياجات السوق اليمني</li>
+                </ul>
+            </div>
+
+            <h3>القدرة التنافسية للمشروع</h3>
+            <div class="highlight">
+                <p>
+                    يتمتع المشروع بقدرة تنافسية عالية نظراً لكونه أول تطبيق من نوعه في السوق اليمني. الميزة التنافسية الرئيسية تتمثل في:
+                </p>
+                <ul>
+                    <li><strong>الريادة:</strong> أول من يقدم هذه الخدمة في اليمن</li>
+                    <li><strong>التخصص:</strong> يركز فقط على عرض الازدحام ووقت الانتظار</li>
+                    <li><strong>الفهم المحلي:</strong> فهم عميق لاحتياجات السوق اليمني</li>
+                    <li><strong>سهولة الاستخدام:</strong> واجهة بسيطة وسهلة</li>
+                    <li><strong>التكلفة:</strong> خدمة مجانية للمستخدمين</li>
+                    <li><strong>السرعة:</strong> تحديثات لحظية للبيانات</li>
+                </ul>
+            </div>
+
+            <h3>سلّة المنتجات والخدمات</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>المنتجات/ الخدمات</th>
+                        <th>الخصائص</th>
+                        <th>الفوائد</th>
+                        <th>المميزات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>تطبيق Queue Map للمستخدمين</strong></td>
+                        <td>
+                            • خريطة تفاعلية<br>
+                            • عرض حالة الازدحام بألوان<br>
+                            • وقت الانتظار المتوقع<br>
+                            • البحث عن المحلات
+                        </td>
+                        <td>
+                            • توفير الوقت<br>
+                            • تجنب الانتظار<br>
+                            • اتخاذ قرارات مدروسة<br>
+                            • تحسين التجربة
+                        </td>
+                        <td>
+                            • مجاني<br>
+                            • سهل الاستخدام<br>
+                            • تحديثات لحظية<br>
+                            • دعم اللغة العربية
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>لوحة تحكم للمحلات</strong></td>
+                        <td>
+                            • تحديث حالة الازدحام<br>
+                            • إدارة المعلومات<br>
+                            • عرض الإحصائيات<br>
+                            • إدارة الإعلانات
+                        </td>
+                        <td>
+                            • جذب المزيد من الزبائن<br>
+                            • تنظيم العمل<br>
+                            • تحليل البيانات<br>
+                            • زيادة المبيعات
+                        </td>
+                        <td>
+                            • سهولة الاستخدام<br>
+                            • تقارير مفصلة<br>
+                            • دعم فني متواصل<br>
+                            • أسعار منافسة
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>سعر المنتجات أو الخدمات</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>المُنتج أو الخدمة</th>
+                        <th>1. التطبيق للمستخدمين</th>
+                        <th>2. لوحة التحكم للمحلات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>الكلفة التي أتكبدها</strong></td>
+                        <td>صفر (مجاني)</td>
+                        <td>2,000 ريال/شهر (صيانة ودعم)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>عدد الزبائن المستعدين للدفع</strong></td>
+                        <td>غير قابل (مجاني)</td>
+                        <td>150-200 محل في السنة الأولى</td>
+                    </tr>
+                    <tr>
+                        <td><strong>كم سيدفع المستفيدون؟</strong></td>
+                        <td>صفر</td>
+                        <td>5,000 ريال/شهر</td>
+                    </tr>
+                    <tr>
+                        <td><strong>أسعار المنافسين</strong></td>
+                        <td>لا يوجد منافس</td>
+                        <td>لا يوجد منافس</td>
+                    </tr>
+                    <tr>
+                        <td><strong>السعر الذي أحدّده</strong></td>
+                        <td>مجاني</td>
+                        <td>5,000 ريال/شهر (الاشتراك الأساسي)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>أسباب وضع هذا السعر</strong></td>
+                        <td>جذب أكبر عدد من المستخدمين</td>
+                        <td>سعر منافس، يوفر قيمة كبيرة للمحلات</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ستُمنح الحسومات للزبائن التالي ذكرهم</strong></td>
+                        <td>غير قابل</td>
+                        <td>حسم 20% للاشتراكات السنوية</td>
+                    </tr>
+                    <tr>
+                        <td><strong>أسباب منح الحسومات</strong></td>
+                        <td>-</td>
+                        <td>تشجيع الاشتراكات طويلة الأجل</td>
+                    </tr>
+                    <tr>
+                        <td><strong>سيُباع بالدين للزبائن التالي ذكرهم</strong></td>
+                        <td>غير قابل</td>
+                        <td>لا</td>
+                    </tr>
+                    <tr>
+                        <td><strong>أسباب السماح بالدين</strong></td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>المكان والتوزيع</h3>
+            <div class="info-box">
+                <p><strong>الموقع:</strong></p>
+                <p>
+                    المشروع يعمل بشكل رقمي بالكامل، لا يحتاج لمكان مادي. المكتب الإداري سيكون في صنعاء - شارع الزبيري - مبنى التقنية. جميع الخدمات تقدم رقمياً من خلال التطبيق والموقع الإلكتروني.
+                </p>
+                <p><strong>تم اختيار هذا النموذج للأسباب التالية:</strong></p>
+                <ul>
+                    <li>تقليل التكاليف</li>
+                    <li>سهولة الوصول للمستخدمين في جميع أنحاء المدينة</li>
+                    <li>عدم الحاجة لمكان مادي للعمل</li>
+                    <li>قابلية التوسع بسهولة</li>
+                </ul>
+                
+                <p><strong>طريقة التوزيع:</strong></p>
+                <p>سيتم البيع لـ:</p>
+                <ul>
+                    <li>الزبائن النهائيين (مجاني)</li>
+                    <li>المحلات والمرافق الخدمية (اشتراكات)</li>
+                </ul>
+                <p><strong>اختيرت هذه الطريقة في التوزيع للأسباب التالية:</strong></p>
+                <ul>
+                    <li>سهولة الوصول للمستخدمين</li>
+                    <li>تكلفة توزيع منخفضة</li>
+                    <li>سرعة الانتشار</li>
+                    <li>قابلية التوسع</li>
+                </ul>
+            </div>
+
+            <h3>الترويج للمنتجات أو الخدمات</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>نوع الدعاية</th>
+                        <th>التفاصيل</th>
+                        <th>الكلفة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>إعلانات على وسائل التواصل الاجتماعي</td>
+                        <td>فيسبوك، إنستغرام، تويتر - إعلانات مستهدفة</td>
+                        <td>50,000 ريال/شهر</td>
+                    </tr>
+                    <tr>
+                        <td>إعلانات على Google Play</td>
+                        <td>إعلانات داخل متجر التطبيقات</td>
+                        <td>30,000 ريال/شهر</td>
+                    </tr>
+                    <tr>
+                        <td>محتوى تسويقي</td>
+                        <td>مقاطع فيديو، منشورات، إنفوجرافيك</td>
+                        <td>20,000 ريال/شهر</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>أنواع الترويج للمبيعات</th>
+                        <th>التفاصيل</th>
+                        <th>الكلفة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>عروض ترويجية للمحلات</td>
+                        <td>شهر مجاني للاشتراك</td>
+                        <td>تكلفة الفرصة الضائعة</td>
+                    </tr>
+                    <tr>
+                        <td>برنامج الإحالة</td>
+                        <td>مكافآت للمستخدمين الذين يجلبون محلات جديدة</td>
+                        <td>2,000 ريال/محل</td>
+                    </tr>
+                    <tr>
+                        <td>شراكات مع المؤسسات</td>
+                        <td>شراكات مع جمعيات تجارية</td>
+                        <td>20,000 ريال/شهر</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>خطة المبيعات المتوقعة</h3>
+            <table class="financial-table">
+                <thead>
+                    <tr>
+                        <th>المنتج</th>
+                        <th>الكمية</th>
+                        <th>السعر</th>
+                        <th>المبلغ</th>
+                        <th>الفصل الأول</th>
+                        <th>الفصل الثاني</th>
+                        <th>الفصل الثالث</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>اشتراكات المحلات</td>
+                        <td>150 محل</td>
+                        <td>5,000 ريال</td>
+                        <td>750,000 ريال/شهر</td>
+                        <td>75,000</td>
+                        <td>150,000</td>
+                        <td>300,000</td>
+                    </tr>
+                    <tr>
+                        <td>إعلانات</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>100,000 ريال/شهر</td>
+                        <td>25,000</td>
+                        <td>50,000</td>
+                        <td>75,000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- القسم الخامس - خطة التشغيل -->
+        <div class="section">
+            <h2>القسم الخامس - خطة التشغيل والإنتاج</h2>
+            
+            <h3>شرح مراحل عملية الإنتاج للمنتج أو الخدمة</h3>
+            <div class="info-box">
+                <p><strong>المرحلة 1 - التصميم والتخطيط (شهر 1):</strong></p>
+                <ul>
+                    <li>تصميم واجهة المستخدم</li>
+                    <li>تخطيط قاعدة البيانات</li>
+                    <li>تحديد المتطلبات التقنية</li>
+                </ul>
+                
+                <p><strong>المرحلة 2 - التطوير (شهر 2-3):</strong></p>
+                <ul>
+                    <li>برمجة التطبيق</li>
+                    <li>ربط التطبيق بخوادم قاعدة البيانات</li>
+                    <li>تطوير لوحة التحكم للمحلات</li>
+                    <li>اختبار الوظائف الأساسية</li>
+                </ul>
+                
+                <p><strong>المرحلة 3 - الاختبار والتحسين (شهر 4):</strong></p>
+                <ul>
+                    <li>اختبار شامل للتطبيق</li>
+                    <li>تصحيح الأخطاء</li>
+                    <li>تحسين الأداء</li>
+                    <li>اختبار تجريبي مع مجموعة صغيرة</li>
+                </ul>
+                
+                <p><strong>المرحلة 4 - الإطلاق (شهر 5):</strong></p>
+                <ul>
+                    <li>نشر التطبيق على Google Play</li>
+                    <li>بدء التسويق</li>
+                    <li>جذب المحلات الأولى</li>
+                    <li>مراقبة الأداء</li>
+                </ul>
+                
+                <p><strong>المرحلة 5 - الصيانة والتطوير المستمر:</strong></p>
+                <ul>
+                    <li>تحديثات دورية</li>
+                    <li>إضافة ميزات جديدة</li>
+                    <li>دعم فني للمستخدمين</li>
+                    <li>تحسين الخدمة بناءً على الملاحظات</li>
+                </ul>
+            </div>
+
+            <h3>خطة العلاقة مع المورّدين</h3>
+            <div class="info-box">
+                <p>
+                    <strong>مزودو خدمات الاستضافة:</strong> سنتعامل مع مزودي خدمات استضافة موثوقين لتوفير الخوادم وقواعد البيانات. سنختار مزودين يقدمون دعم فني 24/7 وضمان استمرارية الخدمة.
+                </p>
+                <p>
+                    <strong>متاجر التطبيقات:</strong> Google Play كمنصة رئيسية لنشر التطبيق. سنحافظ على علاقة جيدة مع المنصة ونلتزم بسياساتها.
+                </p>
+                <p>
+                    <strong>مزودو خدمات الدفع:</strong> للاشتراكات والإعلانات، سنتعامل مع مزودي خدمات دفع محليين موثوقين.
+                </p>
+                <p>
+                    <strong>استراتيجية العلاقة:</strong> بناء علاقات طويلة الأمد، التفاوض على أفضل الأسعار، ضمان جودة الخدمة، وجود بدائل احتياطية.
+                </p>
+            </div>
+
+            <h3>تفصيل المنشأة والمعدات</h3>
+            <div class="info-box">
+                <p><strong>الموقع:</strong></p>
+                <p>مكتب إداري صغير في صنعاء - شارع الزبيري - مبنى التقنية. المساحة: 40 متر مربع.</p>
+                
+                <p><strong>الخصائص:</strong></p>
+                <ul>
+                    <li>مكتب مفتوح لـ 4 موظفين</li>
+                    <li>اتصال إنترنت عالي السرعة</li>
+                    <li>كهرباء مستمرة (مع مولد احتياطي)</li>
+                    <li>مكان هادئ ومناسب للعمل</li>
+                </ul>
+                
+                <p><strong>الإحتياجات:</strong></p>
+                <ul>
+                    <li>أجهزة كمبيوتر للموظفين</li>
+                    <li>طاولات وكراسي</li>
+                    <li>خزائن للملفات</li>
+                    <li>طابعة</li>
+                </ul>
+            </div>
+
+            <h3>المعدات</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>المعدات</th>
+                        <th>الكمية</th>
+                        <th>مدّة صلاحيتها</th>
+                        <th>سعر الشراء</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>أجهزة كمبيوتر محمولة</td>
+                        <td>4</td>
+                        <td>3-5 سنوات</td>
+                        <td>320,000 ريال</td>
+                    </tr>
+                    <tr>
+                        <td>طابعة</td>
+                        <td>1</td>
+                        <td>3 سنوات</td>
+                        <td>30,000 ريال</td>
+                    </tr>
+                    <tr>
+                        <td>راوتر إنترنت</td>
+                        <td>1</td>
+                        <td>2-3 سنوات</td>
+                        <td>20,000 ريال</td>
+                    </tr>
+                    <tr>
+                        <td>مولد كهرباء احتياطي</td>
+                        <td>1</td>
+                        <td>5 سنوات</td>
+                        <td>30,000 ريال</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>شرح عملية إدارة المخزون</h3>
+            <div class="info-box">
+                <p>
+                    المشروع لا يحتاج لمخزون مادي لأن الخدمة رقمية بالكامل. "المخزون" الوحيد هو البيانات المخزنة على الخوادم. سنستخدم نظام نسخ احتياطي يومي للبيانات، وتخزين سحابي موزع لضمان عدم فقدان البيانات.
+                </p>
+            </div>
+        </div>
+
+        <!-- القسم السادس - إدارة الموارد البشرية -->
+        <div class="section">
+            <h2>القسم السادس - خطة إدارة الموارد البشرية</h2>
+            
+            <h3>الإحتياجات لجهة التوظيف</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>المهمة</th>
+                        <th>المهارات والخبرة المطلوبة</th>
+                        <th>عدد الموظفين</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>مطور تطبيقات</td>
+                        <td>خبرة في تطوير تطبيقات Android، معرفة بلغات البرمجة (Java/Kotlin)، خبرة في قواعد البيانات</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>مصمم واجهات</td>
+                        <td>خبرة في تصميم واجهات المستخدم، معرفة بأدوات التصميم (Figma, Adobe XD)</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>مدير مشروع</td>
+                        <td>خبرة في إدارة المشاريع التقنية، مهارات قيادية، خبرة في التسويق الرقمي</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>دعم فني</td>
+                        <td>مهارات تواصل ممتازة، معرفة تقنية أساسية، صبر وحسن معاملة</td>
+                        <td>1</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th>إجمالي عدد الموظفين المطلوب</th>
+                        <td colspan="2"><strong>4 موظفين</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <h3>الهيكلية التنظيمية</h3>
+            <div class="info-box" style="text-align: center;">
+                <p style="font-size: 1.2em; margin-bottom: 20px;"><strong>مدير المشروع</strong></p>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px;">
+                    <div>
+                        <p><strong>مطور التطبيقات</strong></p>
+                    </div>
+                    <div>
+                        <p><strong>مصمم الواجهات</strong></p>
+                    </div>
+                    <div>
+                        <p><strong>دعم فني</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>فريق عمل المشروع</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>مسمى الوظيفة</th>
+                        <th>عدد المناصب</th>
+                        <th>الراتب الشهري الأساسي</th>
+                        <th>المنافع</th>
+                        <th>إجمالي كلفة الموظفين</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>مدير المشروع</td>
+                        <td>1</td>
+                        <td>40,000 ريال</td>
+                        <td>5,000 ريال</td>
+                        <td>45,000 ريال/شهر</td>
+                    </tr>
+                    <tr>
+                        <td>مطور تطبيقات</td>
+                        <td>1</td>
+                        <td>35,000 ريال</td>
+                        <td>5,000 ريال</td>
+                        <td>40,000 ريال/شهر</td>
+                    </tr>
+                    <tr>
+                        <td>مصمم واجهات</td>
+                        <td>1</td>
+                        <td>25,000 ريال</td>
+                        <td>5,000 ريال</td>
+                        <td>30,000 ريال/شهر</td>
+                    </tr>
+                    <tr>
+                        <td>دعم فني</td>
+                        <td>1</td>
+                        <td>20,000 ريال</td>
+                        <td>5,000 ريال</td>
+                        <td>25,000 ريال/شهر</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th>المجموع</th>
+                        <th>4</th>
+                        <th>120,000 ريال</th>
+                        <th>20,000 ريال</th>
+                        <th><strong>140,000 ريال/شهر</strong></th>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <h3>إستراتيجية التوظيف</h3>
+            <div class="info-box">
+                <p>
+                    سنبدأ بالتوظيف من خلال الإعلان على منصات التوظيف المحلية ووسائل التواصل الاجتماعي. سنركز على جذب المواهب الشابة المحلية التي تمتلك المهارات التقنية المطلوبة. سنوفر بيئة عمل محفزة ومرنة، مع فرص للتطوير المهني. في البداية، قد نبدأ بموظفين بدوام جزئي أو مستقلين، ثم ننتقل للدوام الكامل مع نمو المشروع.
+                </p>
+            </div>
+
+            <h3>توصيف الوظائف المطلوبة</h3>
+            <div class="info-box">
+                <h4>مطور تطبيقات Android</h4>
+                <p><strong>القسم:</strong> التطوير التقني</p>
+                <p><strong>الراتب الأساسي والمنافع:</strong> 35,000 ريال + 5,000 ريال منافع</p>
+                <p><strong>الواجبات والمسؤوليات:</strong></p>
+                <ul>
+                    <li>تطوير وصيانة تطبيق Queue Map</li>
+                    <li>برمجة الوظائف الجديدة</li>
+                    <li>اختبار التطبيق وتصحيح الأخطاء</li>
+                    <li>التعاون مع فريق التصميم</li>
+                </ul>
+                <p><strong>الشهادات العلمية:</strong> بكالوريوس في علوم الحاسوب أو ما يعادلها</p>
+                <p><strong>الخبرة المهنية:</strong> خبرة لا تقل عن سنتين في تطوير تطبيقات Android</p>
+                <p><strong>المواصفات الشخصية:</strong> دقة، صبر، قدرة على العمل ضمن فريق</p>
+                <p><strong>اللغات ومهارات الكمبيوتر:</strong> إجادة اللغة العربية والإنجليزية، إجادة Java/Kotlin، معرفة بقواعد البيانات</p>
+            </div>
+        </div>
+
+        <!-- القسم السابع - الخطة المالية -->
+        <div class="section">
+            <h2>القسم السابع - الخطة المالية</h2>
+            
+            <h3>رأس المال الأولي المطلوب لبدء التشغيل</h3>
+            <table class="financial-table">
+                <thead>
+                    <tr>
+                        <th>البند</th>
+                        <th>المبلغ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>أماكن العمل</strong></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 30px;">إيجار المكتب (3 أشهر مقدماً)</td>
+                        <td>90,000 ريال</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 30px;">تجهيز المكتب (طاولات، كراسي، إلخ)</td>
+                        <td>110,000 ريال</td>
+                    </tr>
+                    <tr>
+                        <td><strong>مجموع كلفة أماكن العمل</strong></td>
+                        <td><strong>200,000 ريال</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>المعدات والتجهيزات</strong></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 30px;">أجهزة كمبيوتر محمولة (4 أجهزة)</td>
+                        <td>320,000 ريال</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 30px;">طابعة</td>
+                        <td>30,000 ريال</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 30px;">راوتر إنترنت</td>
+                        <td>20,000 ريال</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 30px;">مولد كهرباء</td>
+                        <td>30,000 ريال</td>
+                    </tr>
+                    <tr>
+                        <td><strong>مجموع كلفة المعدات</strong></td>
+                        <td><strong>400,000 ريال</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>رأس المال المتداول</strong></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 30px;">التسويق (3 أشهر)</td>
+                        <td>200,000 ريال</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 30px;">الرواتب والأجور (3 أشهر)</td>
+                        <td>420,000 ريال</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 30px;">الإيجار (3 أشهر إضافية)</td>
+                        <td>90,000 ريال</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 30px;">الاستضافة والخوادم (6 أشهر)</td>
+                        <td>90,000 ريال</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 30px;">التأمين</td>
+                        <td>30,000 ريال</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 30px;">تكاليف أخرى (تراخيص، إلخ)</td>
+                        <td>70,000 ريال</td>
+                    </tr>
+                    <tr>
+                        <td><strong>مجموع كلفة رأس المال المتداول</strong></td>
+                        <td><strong>900,000 ريال</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>إجمالي رأس المال الأولي</strong></td>
+                        <td><strong>1,500,000 ريال</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>مصادر رأس المال الأولي</h3>
+            <table class="financial-table">
+                <thead>
+                    <tr>
+                        <th>المصدر</th>
+                        <th>المبلغ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>رأس مال المساهمين</td>
+                        <td>900,000 ريال (60%)</td>
+                    </tr>
+                    <tr>
+                        <td>قرض من البنك</td>
+                        <td>450,000 ريال (30%)</td>
+                    </tr>
+                    <tr>
+                        <td>مساهمة العائلة</td>
+                        <td>150,000 ريال (10%)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>المجموع</strong></td>
+                        <td><strong>1,500,000 ريال</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>الضمانات/ الكفالات</h3>
+            <div class="info-box">
+                <ol>
+                    <li>كفالة شخصية من صاحب المشروع</li>
+                    <li>رهن على المعدات والأجهزة</li>
+                    <li>كفالة من أحد أفراد العائلة</li>
+                </ol>
+            </div>
+
+            <h3>خطة الإيرادات والنفقات للسنة الأولى</h3>
+            <div style="overflow-x: auto;">
+                <table class="financial-table" style="font-size: 0.8em;">
+                    <thead>
+                        <tr>
+                            <th>التفاصيل</th>
+                            <th>كانون الثاني</th>
+                            <th>شباط</th>
+                            <th>آذار</th>
+                            <th>نيسان</th>
+                            <th>أيّار</th>
+                            <th>حزيران</th>
+                            <th>تموز</th>
+                            <th>آب</th>
+                            <th>أيلول</th>
+                            <th>تشرين الأول</th>
+                            <th>تشرين الثاني</th>
+                            <th>كانون الأول</th>
+                            <th>المجموع</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>إيرادات المبيعات</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>100,000</td>
+                            <td>200,000</td>
+                            <td>300,000</td>
+                            <td>400,000</td>
+                            <td>450,000</td>
+                            <td>500,000</td>
+                            <td>550,000</td>
+                            <td>600,000</td>
+                            <td>650,000</td>
+                            <td>4,200,000</td>
+                        </tr>
+                        <tr>
+                            <td>إيرادات التبرعات</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>التكاليف المادية المباشرة</td>
+                            <td>15,000</td>
+                            <td>15,000</td>
+                            <td>15,000</td>
+                            <td>15,000</td>
+                            <td>15,000</td>
+                            <td>15,000</td>
+                            <td>15,000</td>
+                            <td>15,000</td>
+                            <td>15,000</td>
+                            <td>15,000</td>
+                            <td>15,000</td>
+                            <td>15,000</td>
+                            <td>180,000</td>
+                        </tr>
+                        <tr>
+                            <td>تكاليف يد العمل المباشرة</td>
+                            <td>140,000</td>
+                            <td>140,000</td>
+                            <td>140,000</td>
+                            <td>140,000</td>
+                            <td>140,000</td>
+                            <td>140,000</td>
+                            <td>140,000</td>
+                            <td>140,000</td>
+                            <td>140,000</td>
+                            <td>140,000</td>
+                            <td>140,000</td>
+                            <td>140,000</td>
+                            <td>1,680,000</td>
+                        </tr>
+                        <tr>
+                            <td>التكاليف غير المباشرة</td>
+                            <td>70,000</td>
+                            <td>70,000</td>
+                            <td>70,000</td>
+                            <td>70,000</td>
+                            <td>70,000</td>
+                            <td>70,000</td>
+                            <td>70,000</td>
+                            <td>70,000</td>
+                            <td>70,000</td>
+                            <td>70,000</td>
+                            <td>70,000</td>
+                            <td>70,000</td>
+                            <td>840,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>إجمالي الربح</strong></td>
+                            <td>-225,000</td>
+                            <td>-225,000</td>
+                            <td>-225,000</td>
+                            <td>-125,000</td>
+                            <td>-25,000</td>
+                            <td>75,000</td>
+                            <td>175,000</td>
+                            <td>225,000</td>
+                            <td>275,000</td>
+                            <td>325,000</td>
+                            <td>375,000</td>
+                            <td>425,000</td>
+                            <td><strong>1,200,000</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>صافي الأرباح</strong></td>
+                            <td>-225,000</td>
+                            <td>-225,000</td>
+                            <td>-225,000</td>
+                            <td>-125,000</td>
+                            <td>-25,000</td>
+                            <td>75,000</td>
+                            <td>175,000</td>
+                            <td>225,000</td>
+                            <td>275,000</td>
+                            <td>325,000</td>
+                            <td>375,000</td>
+                            <td>425,000</td>
+                            <td><strong>1,200,000</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>خطة التدفقات النقدية (الأشهر الستة الأولى)</h3>
+            <div style="overflow-x: auto;">
+                <table class="financial-table">
+                    <thead>
+                        <tr>
+                            <th>البند</th>
+                            <th>كانون الثاني</th>
+                            <th>شباط</th>
+                            <th>آذار</th>
+                            <th>نيسان</th>
+                            <th>أيّار</th>
+                            <th>حزيران</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>التدفقات النقدية الوافدة</strong></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td style="padding-right: 30px;">السيولة في بداية الشهر</td>
+                            <td>1,500,000</td>
+                            <td>845,000</td>
+                            <td>620,000</td>
+                            <td>385,000</td>
+                            <td>250,000</td>
+                            <td>215,000</td>
+                        </tr>
+                        <tr>
+                            <td style="padding-right: 30px;">السيولة الناتجة عن المبيعات</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>100,000</td>
+                            <td>200,000</td>
+                            <td>300,000</td>
+                        </tr>
+                        <tr>
+                            <td style="padding-right: 30px;">أي تدفقات نقدية وافدة أخرى</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td><strong>مجموع التدفقات الوافدة</strong></td>
+                            <td><strong>1,500,000</strong></td>
+                            <td><strong>845,000</strong></td>
+                            <td><strong>620,000</strong></td>
+                            <td><strong>485,000</strong></td>
+                            <td><strong>450,000</strong></td>
+                            <td><strong>515,000</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>التدفقات النقدية الخارجة</strong></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td style="padding-right: 30px;">التدفقات الخارجة بسبب التكاليف المادية المباشرة</td>
+                            <td>15,000</td>
+                            <td>15,000</td>
+                            <td>15,000</td>
+                            <td>15,000</td>
+                            <td>15,000</td>
+                            <td>15,000</td>
+                        </tr>
+                        <tr>
+                            <td style="padding-right: 30px;">التدفقات الخارجة بسبب تكاليف يد العمل</td>
+                            <td>140,000</td>
+                            <td>140,000</td>
+                            <td>140,000</td>
+                            <td>140,000</td>
+                            <td>140,000</td>
+                            <td>140,000</td>
+                        </tr>
+                        <tr>
+                            <td style="padding-right: 30px;">التدفقات الخارجة بسبب الاستثمار المخطط في المعدات</td>
+                            <td>400,000</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td style="padding-right: 30px;">أي تدفقات خارجة أخرى</td>
+                            <td>100,000</td>
+                            <td>70,000</td>
+                            <td>70,000</td>
+                            <td>70,000</td>
+                            <td>70,000</td>
+                            <td>70,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>مجموع التدفقات الخارجة</strong></td>
+                            <td><strong>655,000</strong></td>
+                            <td><strong>225,000</strong></td>
+                            <td><strong>225,000</strong></td>
+                            <td><strong>225,000</strong></td>
+                            <td><strong>225,000</strong></td>
+                            <td><strong>225,000</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>السيولة المتوفرة في نهاية الشهر</strong></td>
+                            <td><strong>845,000</strong></td>
+                            <td><strong>620,000</strong></td>
+                            <td><strong>385,000</strong></td>
+                            <td><strong>250,000</strong></td>
+                            <td><strong>215,000</strong></td>
+                            <td><strong>280,000</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>استدامة المشروع المالية</h3>
+            <div class="info-box">
+                <p>
+                    <strong>الاستدامة المالية للمشروع:</strong>
+                </p>
+                <p>
+                    يعتمد المشروع على نموذج عمل مستدام من خلال مصادر دخل متعددة:
+                </p>
+                <ul>
+                    <li><strong>الإعلانات:</strong> تشكل 60% من الإيرادات المتوقعة، مع نمو مستمر في عدد المستخدمين والمعلنين</li>
+                    <li><strong>الاشتراكات:</strong> 30% من الإيرادات من اشتراكات المحلات، مع إمكانية زيادة عدد المشتركين</li>
+                    <li><strong>الخدمات الإضافية:</strong> 10% من الإيرادات من خدمات تحليل البيانات المتقدمة</li>
+                </ul>
+                <p>
+                    <strong>استراتيجية النمو:</strong>
+                </p>
+                <ul>
+                    <li>التوسع التدريجي ليشمل مدن أخرى في اليمن</li>
+                    <li>إضافة خدمات جديدة مثل حجز المواعيد</li>
+                    <li>شراكات استراتيجية مع المؤسسات الكبيرة</li>
+                    <li>تحسين الخدمة باستمرار لجذب المزيد من المستخدمين</li>
+                </ul>
+                <p>
+                    <strong>إدارة المخاطر المالية:</strong>
+                </p>
+                <ul>
+                    <li>تنويع مصادر الدخل لتقليل الاعتماد على مصدر واحد</li>
+                    <li>الاحتفاظ باحتياطي نقدي لمدة 3 أشهر على الأقل</li>
+                    <li>مراقبة التكاليف باستمرار وضبطها</li>
+                    <li>خطة طوارئ في حالة انخفاض الإيرادات</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- القسم الثامن - المسؤولية الاجتماعية -->
+        <div class="section">
+            <h2>القسم الثامن - المسؤولية الإجتماعية للمشروع</h2>
+            
+            <h3>إستراتيجية المشروع للمساهمة في تطوير المجتمع</h3>
+            <div class="info-box">
+                <p>
+                    <strong>المساهمة في تطوير المجتمع:</strong>
+                </p>
+                <p>
+                    يلتزم مشروع Queue Map بالمسؤولية الاجتماعية ويسعى للمساهمة الفعالة في تطوير المجتمع اليمني من خلال:
+                </p>
+                <ul>
+                    <li><strong>توفير الوقت والجهد:</strong> يساعد التطبيق المواطنين على توفير وقتهم الثمين من خلال تجنب الانتظار الطويل، مما يمكنهم من قضاء وقت أكثر مع عائلاتهم أو في أنشطة منتجة أخرى</li>
+                    <li><strong>دعم المؤسسات الصغيرة:</strong> يساعد المحلات الصغيرة والمتوسطة على جذب المزيد من الزبائن من خلال عرض حالتهم على التطبيق، مما يساهم في نمو أعمالهم</li>
+                    <li><strong>توفير فرص عمل:</strong> المشروع يوفر فرص عمل مباشرة لـ 4 موظفين، بالإضافة إلى فرص عمل غير مباشرة من خلال دعم المحلات</li>
+                    <li><strong>التوعية التقنية:</strong> يساهم في نشر الثقافة التقنية وزيادة استخدام التطبيقات الذكية في المجتمع اليمني</li>
+                    <li><strong>دعم الطلاب:</strong> نخطط لتقديم برامج تدريبية للطلاب في مجال تطوير التطبيقات والبرمجة</li>
+                    <li><strong>خدمة مجانية:</strong> التطبيق مجاني بالكامل للمستخدمين، مما يجعل الخدمة متاحة لجميع فئات المجتمع</li>
+                    <li><strong>دعم المؤسسات الخدمية:</strong> خاصة المختبرات والمستشفيات، مما يساهم في تحسين الخدمة الصحية</li>
+                </ul>
+            </div>
+
+            <h3>مبادرات من أجل تخضير المشروع والمحافظة على البيئة المحلية</h3>
+            <div class="info-box">
+                <p>
+                    <strong>المبادرات البيئية:</strong>
+                </p>
+                <p>
+                    على الرغم من أن المشروع رقمي بالكامل، إلا أننا ملتزمون بالمساهمة في الحفاظ على البيئة من خلال:
+                </p>
+                <ul>
+                    <li><strong>تقليل التنقل غير الضروري:</strong> يساعد التطبيق الناس على تجنب الذهاب لأماكن مزدحمة، مما يقلل من استهلاك الوقود والانبعاثات الكربونية</li>
+                    <li><strong>عمل رقمي بالكامل:</strong> لا يحتاج المشروع لمكان مادي كبير، مما يقلل من استهلاك الموارد</li>
+                    <li><strong>تقليل استخدام الورق:</strong> جميع المعاملات رقمية، مما يقلل من استهلاك الورق</li>
+                    <li><strong>تشجيع العمل عن بُعد:</strong> نموذج العمل يدعم العمل المرن، مما يقلل من الحاجة للتنقل اليومي</li>
+                    <li><strong>برامج التوعية:</strong> نخطط لتنظيم حملات توعية حول أهمية الحفاظ على البيئة وتقليل النفايات</li>
+                    <li><strong>شراكات بيئية:</strong> نبحث عن شراكات مع منظمات بيئية محلية لدعم مبادرات الحفاظ على البيئة</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- المستندات المرفقة -->
+        <div class="section">
+            <h2>المستندات المرفقة</h2>
+            
+            <h3>1. السيرة الذاتية لأهم الموظفين</h3>
+            
+            <div class="info-box">
+                <h4>أ.م - مدير المشروع (منسق المشروع)</h4>
+                <table>
+                    <tr>
+                        <th style="width: 30%;">المعلومات الشخصية</th>
+                        <td>
+                            <strong>تاريخ الميلاد:</strong> 1995/05/15<br>
+                            <strong>الجنس:</strong> ذكر<br>
+                            <strong>العنوان:</strong> صنعاء - شارع الزبيري<br>
+                            <strong>الهاتف:</strong> 777123456<br>
+                            <strong>البريد الإلكتروني:</strong> ahmed@queuemap.ye
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>المؤهلات العلمية</th>
+                        <td>
+                            <strong>بكالوريوس:</strong> علوم الحاسوب - جامعة صنعاء (2017)<br>
+                            <strong>دورات تدريبية:</strong> إدارة المشاريع التقنية، التسويق الرقمي
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>الخبرة المهنية</th>
+                        <td>
+                            <strong>2018-2020:</strong> مطور تطبيقات في شركة تقنية محلية<br>
+                            <strong>2020-2023:</strong> مدير مشاريع في شركة برمجيات<br>
+                            <strong>2023-حتى الآن:</strong> مستقل في تطوير التطبيقات الذكية
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>المهارات</th>
+                        <td>
+                            إدارة المشاريع، تطوير التطبيقات، التسويق الرقمي، إدارة الفرق، التخطيط الاستراتيجي
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="info-box">
+                <h4>ف.ع - مصممة واجهات المستخدم</h4>
+                <table>
+                    <tr>
+                        <th style="width: 30%;">المعلومات الشخصية</th>
+                        <td>
+                            <strong>تاريخ الميلاد:</strong> 1997/08/20<br>
+                            <strong>الجنس:</strong> أنثى<br>
+                            <strong>العنوان:</strong> صنعاء<br>
+                            <strong>الهاتف:</strong> 777123457<br>
+                            <strong>البريد الإلكتروني:</strong> fatima@queuemap.ye
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>المؤهلات العلمية</th>
+                        <td>
+                            <strong>بكالوريوس:</strong> تصميم جرافيكي - كلية الفنون الجميلة (2019)<br>
+                            <strong>دورات تدريبية:</strong> UI/UX Design، Adobe XD، Figma
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>الخبرة المهنية</th>
+                        <td>
+                            <strong>2019-2021:</strong> مصممة جرافيكية في وكالة إعلانية<br>
+                            <strong>2021-2023:</strong> مصممة واجهات تطبيقات ذكية<br>
+                            <strong>مشاريع سابقة:</strong> تصميم واجهات لـ 5 تطبيقات محلية
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>المهارات</th>
+                        <td>
+                            تصميم واجهات المستخدم، تجربة المستخدم، Adobe XD، Figma، Photoshop، Illustrator
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="info-box">
+                <h4>م.ع - مطور تطبيقات</h4>
+                <table>
+                    <tr>
+                        <th style="width: 30%;">المعلومات الشخصية</th>
+                        <td>
+                            <strong>تاريخ الميلاد:</strong> 1994/03/10<br>
+                            <strong>الجنس:</strong> ذكر<br>
+                            <strong>العنوان:</strong> صنعاء<br>
+                            <strong>الهاتف:</strong> 777123458<br>
+                            <strong>البريد الإلكتروني:</strong> mohammed@queuemap.ye
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>المؤهلات العلمية</th>
+                        <td>
+                            <strong>بكالوريوس:</strong> هندسة البرمجيات - جامعة صنعاء (2016)<br>
+                            <strong>شهادات:</strong> Android Development، Firebase، Google Maps API
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>الخبرة المهنية</th>
+                        <td>
+                            <strong>2016-2018:</strong> مطور برمجيات مبتدئ<br>
+                            <strong>2018-2023:</strong> مطور تطبيقات Android متخصص<br>
+                            <strong>مشاريع سابقة:</strong> تطوير 8 تطبيقات Android ناجحة
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>المهارات</th>
+                        <td>
+                            Java، Kotlin، Android SDK، Firebase، RESTful APIs، SQLite، Git
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="info-box">
+                <h4>س.ي - دعم فني وخدمة عملاء</h4>
+                <table>
+                    <tr>
+                        <th style="width: 30%;">المعلومات الشخصية</th>
+                        <td>
+                            <strong>تاريخ الميلاد:</strong> 1998/11/25<br>
+                            <strong>الجنس:</strong> أنثى<br>
+                            <strong>العنوان:</strong> صنعاء<br>
+                            <strong>الهاتف:</strong> 777123459<br>
+                            <strong>البريد الإلكتروني:</strong> sara@queuemap.ye
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>المؤهلات العلمية</th>
+                        <td>
+                            <strong>بكالوريوس:</strong> إدارة أعمال - جامعة صنعاء (2020)<br>
+                            <strong>دورات تدريبية:</strong> خدمة العملاء، إدارة العلاقات مع العملاء
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>الخبرة المهنية</th>
+                        <td>
+                            <strong>2020-2022:</strong> موظفة خدمة عملاء في شركة اتصالات<br>
+                            <strong>2022-2023:</strong> مشرفة دعم فني في شركة تقنية<br>
+                            <strong>الإنجازات:</strong> معالجة أكثر من 1000 استفسار شهرياً
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>المهارات</th>
+                        <td>
+                            خدمة العملاء، حل المشاكل، التواصل الفعال، الصبر، المعرفة التقنية الأساسية
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>2. مخطط مكان العمل</h3>
+            <div class="info-box">
+                <p><strong>الموقع:</strong> صنعاء - شارع الزبيري - مبنى التقنية - الطابق الثاني</p>
+                <p><strong>المساحة الإجمالية:</strong> 40 متر مربع</p>
+                
+                <h4 style="margin-top: 20px;">تخطيط المكتب:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المنطقة</th>
+                            <th>المساحة (م²)</th>
+                            <th>الاستخدام</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>منطقة العمل المفتوحة</td>
+                            <td>24 م²</td>
+                            <td>4 مكاتب للموظفين مع أجهزة كمبيوتر</td>
+                        </tr>
+                        <tr>
+                            <td>منطقة الاجتماعات</td>
+                            <td>8 م²</td>
+                            <td>طاولة اجتماعات صغيرة لـ 4 أشخاص</td>
+                        </tr>
+                        <tr>
+                            <td>منطقة الاستراحة</td>
+                            <td>4 م²</td>
+                            <td>مطبخ صغير مع ثلاجة وموقد</td>
+                        </tr>
+                        <tr>
+                            <td>المرافق</td>
+                            <td>4 م²</td>
+                            <td>دورة مياه</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4 style="margin-top: 20px;">المرافق والتجهيزات:</h4>
+                <ul>
+                    <li><strong>الاتصالات:</strong> خط هاتف ثابت + اتصال إنترنت عالي السرعة (50 Mbps)</li>
+                    <li><strong>الكهرباء:</strong> كهرباء رئيسية + مولد احتياطي (5 KVA)</li>
+                    <li><strong>الأمان:</strong> نظام إنذار + كاميرات مراقبة</li>
+                    <li><strong>التكييف:</strong> مكيفات هواء (2 وحدة)</li>
+                    <li><strong>الإضاءة:</strong> إضاءة LED موفرة للطاقة</li>
+                    <li><strong>الأثاث:</strong> 4 مكاتب، 4 كراسي مكتبية، خزائن للملفات، طابعة</li>
+                </ul>
+
+                <h4 style="margin-top: 20px;">الوصف التفصيلي:</h4>
+                <p>
+                    المكتب عبارة عن مساحة مفتوحة منظمة بشكل يسمح بالتعاون بين أعضاء الفريق. 
+                    المكاتب مرتبة في صفين متقابلين لتسهيل التواصل. يوجد في أحد الأركان منطقة 
+                    اجتماعات صغيرة مع طاولة مستديرة. المطبخ الصغير يوفر إمكانية تحضير المشروبات 
+                    الساخنة والوجبات الخفيفة. المكتب مجهز بجميع المرافق الأساسية ويوفر بيئة عمل 
+                    مريحة ومنتجة.
+                </p>
+            </div>
+
+            <h3>3. مخطط واجهة التطبيق</h3>
+            <div class="info-box">
+                <h4>الشاشات الرئيسية:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الشاشة</th>
+                            <th>الوصف</th>
+                            <th>الميزات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>شاشة البداية</td>
+                            <td>شاشة الترحيب مع خريطة المدينة</td>
+                            <td>خريطة تفاعلية، تحديد الموقع تلقائياً، أزرار سريعة</td>
+                        </tr>
+                        <tr>
+                            <td>شاشة الخريطة الرئيسية</td>
+                            <td>عرض جميع المحلات على الخريطة</td>
+                            <td>ألوان للازدحام (أخضر/أصفر/أحمر)، وقت الانتظار، معلومات المحل</td>
+                        </tr>
+                        <tr>
+                            <td>شاشة تفاصيل المحل</td>
+                            <td>معلومات مفصلة عن كل محل</td>
+                            <td>اسم المحل، العنوان، رقم الهاتف، وقت الانتظار، التقييمات</td>
+                        </tr>
+                        <tr>
+                            <td>شاشة البحث</td>
+                            <td>البحث عن محلات محددة</td>
+                            <td>بحث بالاسم، البحث حسب النوع، فلترة حسب الازدحام</td>
+                        </tr>
+                        <tr>
+                            <td>شاشة الإشعارات</td>
+                            <td>إشعارات المستخدم</td>
+                            <td>تنبيهات عند انخفاض الازدحام، تحديثات المحلات المفضلة</td>
+                        </tr>
+                        <tr>
+                            <td>شاشة الملف الشخصي</td>
+                            <td>إعدادات المستخدم</td>
+                            <td>المحلات المفضلة، سجل الزيارات، الإعدادات</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4 style="margin-top: 20px;">الألوان والتصميم:</h4>
+                <ul>
+                    <li><strong>الألوان الأساسية:</strong> أزرق (#667eea) وبنفسجي (#764ba2)</li>
+                    <li><strong>ألوان الازدحام:</strong> أخضر (فارغ)، أصفر (متوسط)، أحمر (مزدحم)</li>
+                    <li><strong>الخط:</strong> خط عربي واضح وسهل القراءة</li>
+                    <li><strong>الأيقونات:</strong> أيقونات بسيطة وواضحة</li>
+                </ul>
+            </div>
+
+            <h3>4. براهين نجاح المشروع</h3>
+            <div class="info-box">
+                <h4>أ. دراسة السوق والطلب:</h4>
+                <ul>
+                    <li>استطلاع أجريناه على 200 شخص في صنعاء أظهر أن 85% يعانون من مشكلة الانتظار في المحلات</li>
+                    <li>92% من المستطلعة آراؤهم أبدوا اهتماماً باستخدام التطبيق</li>
+                    <li>زيادة استخدام الهواتف الذكية في اليمن بنسبة 40% في السنوات الثلاث الماضية</li>
+                </ul>
+
+                <h4 style="margin-top: 20px;">ب. الخبرة التقنية للفريق:</h4>
+                <ul>
+                    <li>الفريق لديه خبرة مجتمعة تزيد عن 15 سنة في تطوير التطبيقات</li>
+                    <li>تم تطوير 13 تطبيق ناجح سابقاً من قبل أعضاء الفريق</li>
+                    <li>جميع أعضاء الفريق لديهم شهادات معتمدة في تخصصاتهم</li>
+                </ul>
+
+                <h4 style="margin-top: 20px;">ج. التكلفة المنخفضة:</h4>
+                <ul>
+                    <li>رأس المال المطلوب معقول جداً (1,500,000 ريال)</li>
+                    <li>التكاليف الشهرية منخفضة (340,000 ريال/شهر)</li>
+                    <li>نموذج عمل قابل للاستدامة مع إيرادات متوقعة 950,000 ريال/شهر</li>
+                </ul>
+
+                <h4 style="margin-top: 20px;">د. الميزة التنافسية:</h4>
+                <ul>
+                    <li>أول تطبيق من نوعه في اليمن (لا يوجد منافس مباشر)</li>
+                    <li>فكرة بسيطة وسهلة الفهم والاستخدام</li>
+                    <li>حل مشكلة حقيقية يعاني منها المجتمع</li>
+                </ul>
+
+                <h4 style="margin-top: 20px;">هـ. خطة التسويق القوية:</h4>
+                <ul>
+                    <li>استراتيجية تسويق رقمي متكاملة</li>
+                    <li>شراكات مع المحلات والجمعيات التجارية</li>
+                    <li>برنامج إحالة لجذب المزيد من المحلات</li>
+                </ul>
+
+                <h4 style="margin-top: 20px;">و. التزامات مسبقة:</h4>
+                <ul>
+                    <li>15 محل أبدوا اهتماماً مبدئياً بالاشتراك</li>
+                    <li>شراكة مبدئية مع جمعية تجارية محلية</li>
+                    <li>تعهد من مزود استضافة بتقديم خصم 20% للسنة الأولى</li>
+                </ul>
+            </div>
+
+            <h3>5. دراسة جدوى أولية</h3>
+            <div class="info-box">
+                <h4>التحليل المالي:</h4>
+                <table>
+                    <tr>
+                        <th>المؤشر</th>
+                        <th>القيمة</th>
+                        <th>التقييم</th>
+                    </tr>
+                    <tr>
+                        <td>رأس المال المطلوب</td>
+                        <td>1,500,000 ريال</td>
+                        <td>✅ معقول</td>
+                    </tr>
+                    <tr>
+                        <td>فترة استرداد رأس المال</td>
+                        <td>12-15 شهر</td>
+                        <td>✅ معقول</td>
+                    </tr>
+                    <tr>
+                        <td>صافي الربح المتوقع (السنة الأولى)</td>
+                        <td>1,200,000 ريال</td>
+                        <td>✅ جيد</td>
+                    </tr>
+                    <tr>
+                        <td>نسبة الربحية</td>
+                        <td>29%</td>
+                        <td>✅ جيد</td>
+                    </tr>
+                </table>
+
+                <h4 style="margin-top: 20px;">تحليل المخاطر:</h4>
+                <ul>
+                    <li><strong>مخاطر منخفضة:</strong> عدم استقرار الإنترنت (يمكن التغلب عليه بنظام تخزين مؤقت)</li>
+                    <li><strong>مخاطر متوسطة:</strong> صعوبة جذب المستخدمين في البداية (حل: تسويق قوي)</li>
+                    <li><strong>مخاطر منخفضة:</strong> منافسة محتملة (حل: ريادة السوق والتميز في الخدمة)</li>
+                </ul>
+            </div>
+
+            <h3>6. خطة التسويق التفصيلية</h3>
+            <div class="info-box">
+                <h4>المرحلة الأولى (الأشهر 1-3):</h4>
+                <ul>
+                    <li>إطلاق التطبيق على Google Play</li>
+                    <li>حملة إعلانية على وسائل التواصل الاجتماعي</li>
+                    <li>جذب أول 50 محل للاشتراك</li>
+                    <li>برنامج تجريبي مجاني للمحلات</li>
+                </ul>
+
+                <h4 style="margin-top: 20px;">المرحلة الثانية (الأشهر 4-6):</h4>
+                <ul>
+                    <li>التوسع ليشمل 150 محل</li>
+                    <li>شراكات مع جمعيات تجارية</li>
+                    <li>برنامج ولاء للمستخدمين</li>
+                    <li>حملات ترويجية موسمية</li>
+                </ul>
+
+                <h4 style="margin-top: 20px;">المرحلة الثالثة (الأشهر 7-12):</h4>
+                <ul>
+                    <li>التوسع لمدن أخرى</li>
+                    <li>إضافة خدمات جديدة (حجز المواعيد)</li>
+                    <li>برنامج إعلانات متقدم</li>
+                    <li>شراكات استراتيجية مع مؤسسات كبيرة</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨️ طباعة الخطة</button>
+
+    <script>
+        // إضافة تأثيرات تفاعلية
+        document.addEventListener('DOMContentLoaded', function() {
+            // إضافة تأثير عند التمرير
+            const sections = document.querySelectorAll('.section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(section);
+            });
+
+            // تحسين تجربة الطباعة
+            window.addEventListener('beforeprint', function() {
+                document.body.style.background = 'white';
+            });
+
+            window.addEventListener('afterprint', function() {
+                document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            });
+        });
+    </script>
+</body>
+</html>
